@@ -1,0 +1,52 @@
+{
+  // 1. Disable conflicting formatters
+  "prettier.enable": false,
+  "editor.formatOnSave": false, // Handled by ESLint Code Actions
+  "editor.formatOnPaste": false,
+  "editor.formatOnType": false,
+
+  // 2. ESLint Core Configuration
+  "eslint.enable": true,
+  "eslint.useFlatConfig": true, // Crucial for eslint.config.mjs
+  "typescript.validate.enable": true, // Re-enable: we want TS errors, just not ESLint format errors
+
+  // 3. Auto-fix on Save (The Engine)
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "never" // Let ESLint/Antfu handle import sorting
+  },
+
+  // 4. Silence Stylistic "Noise" (The Antfu Way)
+  // This keeps the editor clean but fixes spacing/semis on save
+  "eslint.rules.customizations": [
+    { "rule": "@stylistic/*", "severity": "off", "fixable": true },
+    { "rule": "style/*", "severity": "off", "fixable": true },
+    { "rule": "*-indent", "severity": "off", "fixable": true },
+    { "rule": "*-spacing", "severity": "off", "fixable": true },
+    { "rule": "*-spaces", "severity": "off", "fixable": true },
+    { "rule": "*-order", "severity": "off", "fixable": true },
+    { "rule": "*-dangle", "severity": "off", "fixable": true },
+    { "rule": "*-newline", "severity": "off", "fixable": true },
+    { "rule": "*quotes", "severity": "off", "fixable": true },
+    { "rule": "*semi", "severity": "off", "fixable": true }
+  ],
+
+  // 5. Broad Validation (Keep your list, it's good)
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+    "html",
+    "markdown",
+    "json",
+    "jsonc",
+    "css",
+    "scss"
+  ],
+
+  // UI/Git Preferences (Kept from yours)
+  "git.openDiffOnClick": true,
+  "git.showInlineOpenFileAction": true,
+  "workbench.list.openMode": "singleClick"
+}

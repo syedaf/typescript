@@ -1,12 +1,17 @@
 {
-  "name": "typescript",
+  "name": "eslint-stylistic-reference",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint",
+    "lint:all": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test:lint": "vitest run tests/lint.test.ts",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "next": "16.1.0",
@@ -14,14 +19,20 @@
     "react-dom": "19.2.3"
   },
   "devDependencies": {
+    "@next/eslint-plugin-next": "^16.1.0",
+    "@stylistic/eslint-plugin": "^5.6.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
-    "eslint": "^9",
+    "eslint": "^9.39.2",
     "eslint-config-next": "16.1.0",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "globals": "^16.5.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "typescript-eslint": "^8.50.0",
+    "vitest": "^4.0.16"
   }
 }

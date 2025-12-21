@@ -1,10 +1,10 @@
 {
   "compilerOptions": {
-    "target": "ES2017",
+    /* --- Next.js Required Settings (Do not change) --- */
+    "target": "ESNext",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
-    "strict": true,
     "noEmit": true,
     "esModuleInterop": true,
     "module": "esnext",
@@ -13,14 +13,18 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
-    "paths": {
-      "@/*": ["./src/*"]
-    }
+    "plugins": [{ "name": "next" }],
+    "paths": { "@/*": ["./src/*"] },
+
+    /* --- YOUR STRICT OVERRIDES (The "Gemini" Logic) --- */
+    "strict": true,
+    "noImplicitAny": true,           // Disallows variables without types
+    "noImplicitReturns": true,       // Ensures all code paths return a value
+    "strictNullChecks": true,        // Forces you to handle null/undefined
+    "noUnusedLocals": true,          // Errors on unused variables
+    "noUnusedParameters": true,      // Errors on unused function arguments
+    "noFallthroughCasesInSwitch": true, // Prevents switch-case bugs
+    "forceConsistentCasingInFileNames": true
   },
   "include": [
     "next-env.d.ts",
